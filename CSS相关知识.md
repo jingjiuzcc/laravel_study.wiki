@@ -53,8 +53,31 @@ h1[id] {
             color: red;
         }
 ```
+## CSS伪类
+*love-hate顺序原则*
+```
+:link  ---未被访问过的链接
+:hover  ---悬停
+:active  ---被激活
+:visited  ---被访问过的链接
+```
+_拥有键盘输入焦点_
+```
+:focus  
+```
 
-
+### CSS伪元素
+_伪元素控制内容_
+```
+:first-line 内容的第一行
+:first-letter 内容的第一个字符
+:first-child 选择属于第一个子元素的所有此标签
+```
+_伪元素生成内容_
+```
+:hover 在标签之前生成内容
+:after 在标签之后生成内容
+```
 
 
 
