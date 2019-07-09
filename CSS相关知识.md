@@ -95,13 +95,16 @@ _伪元素生成内容_
 4. inline-block 行内块元素，可以设置宽高，只有左右边距，不独占一行
 ```
 
-#### 字体转码
+#### 字体Unicode转码
 _可用浏览器console的函数转码_
 ```
 escape("微软雅黑")
 "%u5FAE%u8F6F%u96C5%u9ED1"
 ```
 
+### 控制字符间距
+字符间距: `letter-spacing:10px`
+单词间距: 'word-spacing: 10px'
 
 
 
