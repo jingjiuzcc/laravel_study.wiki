@@ -1,6 +1,9 @@
 ### 安装npm
 `$ sudo apt install npm`
 
+### 更改npm源
+npm config set registry http://registry.npm.taobao.org
+
 ### npm替换为阿里npm源
 `$ npm install -g cnpm --registry=https://registry.npm.taobao.org`
 
