@@ -4,7 +4,7 @@
 ### 更改npm源
 npm config set registry http://registry.npm.taobao.org
 
-### npm替换为阿里npm源
+### 安装阿里cnpm
 `$ npm install -g cnpm --registry=https://registry.npm.taobao.org`
 
 ### 在cnpm中安装
