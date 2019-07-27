@@ -44,3 +44,22 @@
 </script>
 ```
 
+### this代表当前发生事件的元素
+`this.className = 'active';`
+
+### innerHTML代表元素的内容(可以识别HTML代码)
+```
+oBtn.onclick = function () {
+                oDiv.innerHTML = oTxt.value;
+            }
+```
+
+### 字符串转数字
+```
+parseInt() 转成整数
+parseFloat() 转成浮点数
+```
+
+
+
+
