@@ -13,3 +13,18 @@
     }
 </script>
 ```
+
+### 为a链接添加JS
+```
+<a href="javascript:">链接</a> 留空则代表链接不跳转
+```
+
+### 唯一例外,JS修改class时需写成className
+```
+<script>
+    function toRed() {
+        var oDiv = document.getElementById('div1');
+        oDiv.className = 'box';
+    }
+</script>
+```
