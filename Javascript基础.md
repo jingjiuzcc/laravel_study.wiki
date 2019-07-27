@@ -31,4 +31,16 @@
 
 ### 两种操作属性的方法
 1. 以.号后跟属性名 如：`oTxt.value = '大大'`
-2. 方括号内加属性名 如：`oTxt['value'] = '大大'`
+2. 方括号内加属性名(一般用于变量传参时) 如：`oTxt['value'] = '大大'`
+
+### 提取行间事件,(如写在head头里需加window.onload)
+```
+<script>
+    var oBtn = document.getElementById('btn1');
+    
+    oBtn.onclick = function () {
+        alert('a');
+    };
+</script>
+```
+
