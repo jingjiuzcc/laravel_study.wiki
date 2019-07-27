@@ -5,3 +5,11 @@
 <input type="checkbox" onmouseover="document.getElementById('div1').style.display='block';"
        onmouseout="document.getElementById('div1').style.display='none';">
 ```
+### JS的函数
+```
+<script>
+   function 函数名(){
+        代码;
+    }
+</script>
+```
