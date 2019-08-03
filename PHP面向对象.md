@@ -72,5 +72,44 @@ $array[9] = 1234;
 
 var_dump($array);
 ```
+## PHP的魔术方法
+1. __get与__set方法
+```
+function __set($name, $value)
+    {
+        $this->array[$name] = $value;
 
+    }
 
+    function __get($name)
+    {
+        var_dump(__METHOD__);
+        return $this->array[$name];
+    }
+```
+
+2. __call与__callStatic方法
+```
+function __call($name, $arguments)
+    {
+        // TODO: Implement __call() method.
+        var_dump($name, $arguments);
+
+        return "magic function\n";
+    }
+
+    static function __callStatic($name, $arguments)
+    {
+        // TODO: Implement __callStatic() method.
+        var_dump($name, $arguments);
+        return "magic function\n";
+    }
+```
+3.  __toString方法
+```
+function __toString()
+    {
+        // TODO: Implement __toString() method.
+        return "magic function\n";
+    }
+```
