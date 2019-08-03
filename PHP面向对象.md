@@ -115,12 +115,14 @@ function __toString()
 ```
 
 4. __invoke方法(被当成函数时调用)
+
 ```
 function __invoke()
     {
         return "invoke";
     }
 ```
+
 
 # 工厂模式
 1. 通过创建一个工厂类,可以免除多次new对象
@@ -181,7 +183,6 @@ class Factory
 1.  创建一个注册类
 ```
 <?php
-
 namespace IMooc;
 
 class Register
