@@ -27,3 +27,9 @@ function autoload2($class)
     require __DIR__.'/'.$class.'.php';
 }
 ```
+
+### PSR-0规范
+1. 命名空间必须与绝对路径一致
+2. 类名首字母必须大写
+3. 除入口文件外，其他“.php”必须只有一个类
+
