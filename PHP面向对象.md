@@ -177,3 +177,54 @@ class Factory
 }
 ```
 
+# 注册树模式
+1.  创建一个注册类
+```
+<?php
+
+namespace IMooc;
+
+class Register
+{
+    protected $objects;
+
+    static function set($alias, $object)
+    {
+        self::$objects[$alias] = $object;
+    }
+
+    function _unset($alias)
+    {
+        unset(self::$objects[$alias]);
+    }
+
+    static function get( $name)
+    {
+        return self::$objects[$name];
+    }
+}
+```
+
+2. 使用工厂模式创建时可以直接讲对象放入注册树
+```
+<?php
+
+namespace IMooc;
+
+class Factory
+{
+    static function createDatabase()
+    {
+        $db = Database::getInstance();
+
+        Register::set('db1', $db);
+
+        return $db;
+    }
+}
+``` 
+
+3. 使用对象时直接从注册树中取出即可
+```
+$db = \IMooc\Register::get('db1');
+```
