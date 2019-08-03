@@ -151,7 +151,7 @@ protected $db;
 private function __construct()
     {
     }
-``
+```
 2. 创建一个获取对象的静态方法，外部创建对象必须通过调用此方法
 ```
 static function getInstance()
