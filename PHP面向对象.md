@@ -33,3 +33,44 @@ function autoload2($class)
 2. 类名首字母必须大写
 3. 除入口文件外，其他“.php”必须只有一个类
 
+## 有关PHP的数据结构
+#### PHP的栈
+```
+$stack = new SplStack;
+$stack->push("data1\n");
+$stack->push("data2\n");
+
+echo $stack->pop();
+echo $stack->pop();
+```
+#### PHP的队列
+```
+$queue = new SplQueue();
+
+$queue->enqueue("data1\n");
+$queue->enqueue("data2\n");
+
+echo $queue->dequeue();
+echo $queue->dequeue();
+```
+#### PHP的堆
+```
+$heap = new SplMinHeap();
+
+$heap->insert("data1\n");
+$heap->insert("data2\n");
+
+echo $heap->extract();
+echo $heap->extract();
+```
+#### PHP固定长度的数组
+```
+$array = new SplFixedArray(10);
+
+$array[0] = 123;
+$array[9] = 1234;
+
+var_dump($array);
+```
+
+
