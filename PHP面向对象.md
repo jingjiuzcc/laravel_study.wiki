@@ -105,11 +105,19 @@ function __call($name, $arguments)
         return "magic function\n";
     }
 ```
-3.  __toString方法
+3.  __toString方法（被当成字符串时调用）
 ```
 function __toString()
     {
         // TODO: Implement __toString() method.
         return "magic function\n";
+    }
+```
+
+4. __invoke方法(被当成函数时调用)
+```
+function __invoke()
+    {
+        return "invoke";
     }
 ```
