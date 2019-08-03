@@ -121,3 +121,59 @@ function __invoke()
         return "invoke";
     }
 ```
+
+# 工厂模式
+1. 通过创建一个工厂类,可以免除多次new对象
+```
+class Factory
+{
+    static function createDatabase()
+    {
+        $db = new Database();
+
+        return $db;
+    }
+}
+```
+
+2. 需要创建对象时，直接调用工厂的静态方法
+```
+$db = \IMooc\Factory::createDatabase();
+```
+
+# 单例模式
+1. 设置构造函数为私有方法，这样保证不能从外部创建
+```
+protected $db;
+
+private function __construct()
+    {
+    }
+``
+2. 创建一个获取对象的静态方法，外部创建对象必须通过调用此方法
+```
+static function getInstance()
+    {
+        if (isset(self::$db))
+        {
+            return self::$db;
+        } else {
+            self::$db = new self();
+            return self::$db;
+
+        }
+    }
+```
+3. 与工厂模式结合
+```
+class Factory
+{
+    static function createDatabase()
+    {
+        $db = Database::getInstance();
+
+        return $db;
+    }
+}
+```
+
