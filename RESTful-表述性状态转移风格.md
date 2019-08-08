@@ -55,4 +55,13 @@ PUT /collection/resource: 返回完整的资源对象
 PATCH /collection/resource: 返回完整的资源对象
 DELETE /collection/resource: 返回一个空文档
 ```
+## http相关
+* Content-Type
+```
+application/x-www-urlencoded   可以$POST[]接受数据
+multipart/form-data   文件上传
+application/json   接收json数据
+text/xml   接收xml数据
+```
+
 
