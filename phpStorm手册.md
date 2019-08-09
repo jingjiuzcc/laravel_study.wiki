@@ -17,6 +17,11 @@ settings->Appearance & Behavior->Appearance->Use Custom font
 ```
 settings->Keymap->Editor Actions
 ```
+* 自定义命令代码模板
+```
+首先 settings->Editor->Live Templates （或者Shift + Ctrl + A输入live templates）
+点击右侧+ ->Template Group->选中刚刚创建的组->点击右侧+ ->Live Template->进行设置
+```
 
 
 ## 相关链接
