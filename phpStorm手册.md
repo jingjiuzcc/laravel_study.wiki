@@ -1,3 +1,24 @@
+# 美化IDE
+* 下载Material Theme UI
+```
+settings->Plugins->搜索Material Theme UI->install->restart
+```
+* 设置导航栏字体与大小
+```
+settings->Appearance & Behavior->Appearance->Use Custom font
+```
+* 默认快捷键
+```
+查找全部内容：Shift + Shift
+查找文件：Shift + Ctrl + N
+打开最近使用过的文件： Ctrl + E
+```
+* 自定义快捷键
+```
+settings->Keymap->Editor Actions
+```
+
+
 ## 相关链接
 
 * [插件](http://plugins.jetbrains.com/phpstorm) - 官网插件。
