@@ -216,6 +216,7 @@
    data: {
                classObj: {red:true, thin:false, italic:false, active:false},
            },
+   ```
 ```
    
    
@@ -229,7 +230,7 @@
    data: {
                styleObj: {color: 'red', 'font-weight': 200},
            }
-   ```
+```
 
    
 
@@ -316,4 +317,139 @@
 
 1. v-if的特点，每次都会重新删除或创建元素。切换性能消耗较高。
 2. v-show的特点，每次不会重新进行DOM的删除和创建操作，只影响display:none样式。初始渲染性能消耗较高。
+
+# Vue的过滤器
+
+> {{ name | 过滤器的名称 }}
+>
+> Vue.filter('过滤器的名称', function(data){
+>
+> return data + '123';
+>
+> })
+>
+> 调用过滤器的时候，采用就近原则，名称一样，优先调用局部
+
+* 全局过滤器
+
+```vue
+    <p>{{ msg | msgFormat('疯狂')}}</p>
+
+Vue.filter('msgFormat', function (data, arg) {
+        return data.replace(/单纯/g, arg);
+    });
+```
+
+* 局部过滤器
+
+```vue
+methods: {}
+filters: { ... }
+```
+
+# 键盘
+
+* 自定义全局按键修饰符
+
+  ```vue
+  Vue.config.keyCodes.f2 = 113
+  ```
+
+* 绑定键盘事件
+
+  ```html
+  <input type="text" class="form-control" id="inputPassword2" v-model="name" @keyup.f2="add">
+  ```
+
+  
+
+# 自定义指令
+
+> 全局用单数，局部用复数
+
+```html
+定义一个v-focus指令
+<input type="text" class="form-control" id="inputPassword3" v-model="keywords" v-focus>
+
+Vue.directive('focus', {
+        bind: function (el) {
+        },
+        inserted: function (el) {
+            el.focus()
+        },
+        updated: function (el) {
+        }
+    });
+
+```
+
+# Vue的生命周期
+
+![生命周期](https://cn.vuejs.org/images/lifecycle.png)
+
+
+
+
+
+* 创建阶段
+
+  > 有四个生命周期函数
+
+  1. beforeCreate()
+
+  2. create()
+
+  3. beforeMount()
+
+  4. mounted()
+
+     ```
+     beforeCreate(){
+                 console.log('beforeCreate,现在还不能调用data和methods');
+             },
+             created(){
+                 console.log('created,现在可以调用data和methods:');
+                 console.log(this.msg);
+                 this.show()
+             },
+             beforeMount(){
+                  console.log(document.getElementById('h3').innerText);
+                 console.log('beforeMount,现在模板已经在内存中编译好了，尚未挂载到页面中去');
+             },
+             mounted(){
+                 console.log('mounted,现在模板已经真实的挂载到页面中去');
+             }
+     ```
+
+     
+
+* 运行阶段
+
+  > 此阶段只有2个生命周期函数
+
+  1. beforeUpdate
+
+  2. updated
+
+     ```
+     beforeUpdate(){
+                 console.log('beforeUpdate,修改才会触发');
+                 console.log('界面上元素的内容：'+document.getElementById('h3').innerText);//此时页面数据是旧的
+                 console.log('data中的msg数据是：'+this.msg);//data中的数据已被更新
+             },
+             updated(){
+                 console.log('updated,修改才会触发');
+                 console.log('界面上元素的内容：'+document.getElementById('h3').innerText);//此时页面数据已被更新
+                 console.log('data中的msg数据是：'+this.msg);//data中的数据已被更新
+             }
+     ```
+
+     
+
+* 销毁阶段
+
+  > 此阶段有两个生命周期函数
+
+  1. beforeDestroy(此时data和methods以及过滤器、指令都处于可用状态)
+  2. destroyed(此时组件已被完全销毁，data和methods以及过滤器、指令都不可用)
 
