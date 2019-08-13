@@ -18,6 +18,46 @@
       2. VM：调度者，分割了M和V
       3. V：就是每个页面中的HTML结构
 
+# Vue结构例子
+
+```vue
+var vm = new Vue({
+        el: '#app',
+        data: {
+        },
+        methods: {
+        },
+        filters: {},
+        directives: {},
+        components: {},
+        
+		//生命周期钩子函数
+        beforeCreate() {
+        },
+        created() {
+        },
+        beforeMount() {
+        },
+        mounted() {
+        },
+        beforeUpdate() {
+        },
+        updated() {
+        },
+        beforeDestroy() {
+        },
+        destroyed() {
+        },
+    });
+```
+
+# Vue提供的标签
+
+1. component
+2. template
+3. transition
+4. transitionGroup
+
 # Vue入门语法
 
 * v-cloak
@@ -716,6 +756,81 @@ methods: {
    Vue.component('myCom3', {
            // template: '#tmp1'
        });
+   ```
+
+   
+
+* 组件中的data
+
+  > 组件可以有data数据，使用方式和实例data完全一样，但实例中的data可以为一个对象，组件中的data必须为一个方法，且返回对象。
+
+  ```vue
+  Vue.component('mycom1', {
+          template: '<h1>这是全局组件</h1>',
+          
+          data: function () {
+              return {
+                  msg: '这是组件中data定义的数据'
+              };
+          }
+      });
+  ```
+
+  
+
+# Vue组件的切换
+
+1. 通过v-if和v-else
+
+   ```html
+   <login v-if="flag"></login>
+   <register v-else="flag"></register>
+   
+   <script>
+       // var dataObj = { count: 0};
+       Vue.component('login', {
+           template: '<h3>登录组件</h3>'
+       });
+       Vue.component('register', {
+           template: '<h3>注册组件</h3>'
+       });
+       var vm = new Vue({
+          el: '#app',
+          data: {
+              flag: false,
+          },
+          methods: {}
+       });
+   </script>
+   ```
+
+2. 通过Vue提供的<component>来展示对应名称的组件
+
+   > component是一个占位符， :is属性可以用来指定要展示组件的名称
+
+   ```html
+   <div id="app">
+       <a href="" @click.prevent="comName='login'">登录</a>
+       <a href="" @click.prevent="comName='register'">注册</a>
+       <component :is="comName"></component>
+   </div>
+   
+   <script>
+       // var dataObj = { count: 0};
+       Vue.component('login', {
+           template: '<h3>登录组件</h3>'
+       });
+       Vue.component('register', {
+           template: '<h3>注册组件</h3>'
+       });
+       var vm = new Vue({
+          el: '#app',
+          data: {
+              comName: 'login',
+          },
+          methods: {}
+       });
+   </script>
    ```
 
    
