@@ -453,3 +453,270 @@ Vue.directive('focus', {
   1. beforeDestroy(此时data和methods以及过滤器、指令都处于可用状态)
   2. destroyed(此时组件已被完全销毁，data和methods以及过滤器、指令都不可用)
 
+# Vue-resource发送http请求
+
+> 引入Vue-resource文件
+>
+> <script src="https://cdn.jsdelivr.net/npm/vue-resource@1.5.1"></script>
+
+实例:
+
+```html
+<div id="app">
+    <input type="button" value="get请求" @click="getinfo">
+    <input type="button" value="post请求" @click="postinfo">
+</div>
+
+methods: {
+            getinfo(){
+                this.$http.get('user.php').then(function (result) {
+                    console.log(result);
+                })
+            },
+            postinfo(){
+                this.$http.post('user.php', {}, {emulateJson:true}).then(result=>{
+                    console.log(result.body);
+                })
+            }
+        }
+```
+
+# Vue的过度动画
+
+> Vue 提供了 `transition` 的封装组件，在下列情形中，可以给任何元素和组件添加进入/离开过渡
+>
+> - 条件渲染 (使用 `v-if`)
+> - 条件展示 (使用 `v-show`)
+> - 动态组件
+> - 组件根节点
+
+![vue动画](https://cn.vuejs.org/images/transition.png)
+
+1. `v-enter`：定义进入过渡的开始状态。在元素被插入之前生效，在元素被插入之后的下一帧移除。
+2. `v-enter-active`：定义进入过渡生效时的状态。在整个进入过渡的阶段中应用，在元素被插入之前生效，在过渡/动画完成之后移除。这个类可以被用来定义进入过渡的过程时间，延迟和曲线函数。
+3. `v-enter-to`: **2.1.8版及以上** 定义进入过渡的结束状态。在元素被插入之后下一帧生效 (与此同时 `v-enter` 被移除)，在过渡/动画完成之后移除。
+4. `v-leave`: 定义离开过渡的开始状态。在离开过渡被触发时立刻生效，下一帧被移除。
+5. `v-leave-active`：定义离开过渡生效时的状态。在整个离开过渡的阶段中应用，在离开过渡被触发时立刻生效，在过渡/动画完成之后移除。这个类可以被用来定义离开过渡的过程时间，延迟和曲线函数。
+6. `v-leave-to`: **2.1.8版及以上** 定义离开过渡的结束状态。在离开过渡被触发之后下一帧生效 (与此同时 `v-leave` 被删除)，在过渡/动画完成之后移除。
+
+> 通过style实现动画
+
+```html
+<style>
+        .v-enter, .v-leave-to {
+            opacity: 0;
+            transform: translateX(150px);
+        }
+        .v-enter-active, .v-leave-active{
+            transition: all 0.8s ease;
+        }
+
+        .my-enter, .my-leave-to {
+            opacity: 0;
+            transform: translateY(150px);
+        }
+        .my-enter-active, .my-leave-active{
+            transition: all 0.8s ease;
+        }
+    </style>
+    
+    <div id="app">
+    <input type="button" value="toggle" @click="flag=!flag">
+    <transition>
+        <h3 v-if="flag">这是一个H3</h3>
+    </transition>
+    <hr>
+    <input type="button" value="toggle" @click="flag2=!flag2">
+    <transition name="my">
+        <h6 v-if="flag2">这是一个H6</h6>
+    </transition>
+</div>
+
+<script>
+    var vm = new Vue({
+        el: '#app',
+        data: {
+            flag: false,
+            flag2: false
+        }
+    })
+</script>
+```
+
+> 通过第三方库Animate实现动画
+
+```html
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.7.2/animate.min.css">
+
+<div id="app">
+    <input type="button" value="toggle" @click="flag=!flag">
+    
+    <transition enter-active-class="animated bounceIn" leave-active-class="animated bounceOut" :duration="1000">
+        <h3 v-if="flag">这是一个H3</h3>
+    </transition>
+</div>
+```
+
+> JavaScript 钩子
+
+```html
+<transition
+  v-on:before-enter="beforeEnter" //动画开始之前的起始位置
+  v-on:enter="enter"  //动画开始之后的结束位置
+  v-on:after-enter="afterEnter"
+  v-on:enter-cancelled="enterCancelled"
+
+  v-on:before-leave="beforeLeave"
+  v-on:leave="leave"
+  v-on:after-leave="afterLeave"
+  v-on:leave-cancelled="leaveCancelled"
+>
+  <!-- ... -->
+</transition>
+```
+
+```html
+<div id="app">
+    <input type="button" value="快到碗里来" @click="flag=!flag">
+    <transition
+            @before-enter="beforeEnter"
+            @enter="enter"
+            @after-enter="afterEnter"
+    >
+        <div class="ball" v-show="flag"></div>
+    </transition>
+</div>
+
+methods: {
+            beforeEnter(el){
+                el.style.transform = "translate(0, 0)"
+            },
+            enter(el, done){
+                el.offsetWidth;//强制浏览器刷新
+                el.style.transform = "translate(150px, 450px)";
+                el.style.transition = 'all 1s ease';
+                done();//这个done其实就是afterEnter函数，如果不调用会产生延迟
+            },
+            afterEnter(el){
+                this.flag = !this.flag;
+            }
+        }
+```
+
+> 在列表过度时，需使用<transition-group>包裹
+
+```html
+<style>
+        li {
+            border: 1px dashed #999;
+            margin: 5px;
+            line-height: 35px;
+            padding-left: 5px;
+            font-size: 12px;
+        }
+        li:hover {
+            background-color: hotpink;
+            transition: all 0.8s ease;
+        }
+        
+        .v-enter, .v-leave-to {
+            opacity: 0;
+            transform: translateY(80px);
+        }
+        
+        .v-enter-active, .v-leave-active {
+            transition: all 0.6s ease;
+        }
+    </style>
+    
+    <ul>
+        <transition-group>
+            <li v-for="item in list" :key="item.id">
+                {{item.id}} --- {{ item.name}}
+            </li>
+        </transition-group>
+    </ul>
+    
+    methods: {
+            add() {
+                this.list.push({id: this.id, name: this.name});
+                this.id = this.name = '';
+            }
+        }
+```
+
+> 列表的排序过度
+
+```
+.v-move {
+            transition: all 0.8s ease;
+        }
+        .v-leave-active {
+            position: absolute;
+        }
+```
+
+> 给transition-group添加appear属性，实现入场效果。 tag属性则是指定transition-group渲染成什么标签，默认为<span>
+
+```html
+<transition-group appear  tag="ul">
+            <li v-for="(item, i) in list" :key="item.id" @click="del(i)">
+                {{item.id}} --- {{ item.name}}
+            </li>
+ </transition-group>
+```
+
+# Vue的组件
+
+> 什么是组件，组件的出现就是为了拆分Vue实例，减少代码量，划分不同的功能模块。注意：组件的template属性指向的模板内容，必须有且只能有唯一的一个根元素
+
+1. 通过Vue.extend()定义一个组件
+
+```html
+<div id="app">
+    <my-com1></my-com1>
+</div>
+
+<script>
+    var com1 = Vue.extend({
+        template: '<h3>这是使用Vue.extend创建的组件</h3>',
+    });
+
+    Vue.component('myCom1', com1);
+    var vm = new Vue({
+        el: '#app',
+        data: {
+        },
+        methods: {
+        }
+    });
+</script>
+```
+
+2. 直接使用Vue.component创建组件
+
+   ```html
+   Vue.component('myCom2', {
+           template: '<h3>直接使用Vue.component创建出来的组件</h3>'
+       });
+   ```
+
+   
+
+3. 在被控制的#app外面。使用template元素
+
+   ```html
+   <template id="tmp1">
+       <div>
+           <h1>这是通过template元素，在外部定义的组件结构</h1>
+           <h4>好用</h4>
+       </div>
+   </template>
+   
+   Vue.component('myCom3', {
+           // template: '#tmp1'
+       });
+   ```
+
+   
+
