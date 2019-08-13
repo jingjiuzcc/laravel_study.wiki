@@ -1,8 +1,8 @@
-# 前端Vue工程化
 
-* Vue.js
 
-  > Vue.js是目前最火的一个前端框架，React是最流行的前端框架(React除了开发网站，还可以开发手机App。Vue需要借助于Weex)
+# Vue相关概况
+
+>Vue.js是目前最火的一个前端框架，React是最流行的前端框架(React除了开发网站，还可以开发手机App。Vue需要借助于Weex)
 
 * 前端三大主流框架
 
@@ -834,4 +834,203 @@ methods: {
    ```
 
    
+
+# 多个组件的过度
+
+> 在<component>外包裹<transition>即可
+
+```html
+<style>
+        .v-enter, .v-leave-to {
+            opacity: 0;
+            transform: translateX(150px);
+        }
+        .v-enter-active, .v-leave-active {
+            transition: all 0.5s ease;
+        }
+    </style>
+    
+    <transition mode="out-in">
+        <component :is="comName"></component>
+    </transition>
+```
+
+# 父组件与子组件的关系
+
+* 父组件向子组件传值
+
+> 首先父组件通过v-bind:传递属性的方式传递给子组件，然后在子组件中定义一个props数组，定义次属性，才能使用这个数据。(props里的数据是只读的，data中的数据才可写)
+
+```html
+<div id="app">
+    <com1 v-bind:parentmsg="msg"></com1>
+</div>
+
+<script>
+    var vm = new Vue({
+       el: '#app',
+       data: {
+           msg: '123 啊-父组件的数据'
+       },
+       methods: {},
+       components: {
+           com1: {
+               template: '<h1>这是子组件---{{parentmsg}}</h1>',
+               props: ['parentmsg'],
+           }
+       }
+    });
+</script>
+```
+
+* 父组件向子组件传递方法
+
+  > 首先父组件通过v-on:向子组件传递一个事件，子组件自定义一个方法，并在方法中通过this.$emit('方法名称')接收父组件的方法
+
+  ```html
+  <div id="app">
+      <com2 @func="show"></com2>
+  </div>
+  
+  <template id="tmp1">
+      <div>
+          <h1>这是子组件</h1>
+          <input type="button" value="触发" @click="myclick">
+      </div>
+  </template>
+  
+  var com2 = {
+          template: '#tmp1',
+          methods: {
+              myclick(){
+                  this.$emit('func');
+              }
+          }
+      };
+  ```
+
+  
+
+# 通过ref获取DOM元素
+
+```html
+<div id="app">
+    <input type="button" value="获取元素" @click="getElement">
+    <h3 id="myh3" ref="myh3">哈哈哈，今天天气太好了！！！</h3>
+    <hr>
+    <login ref="mylogin"></login>
+</div>
+
+<script>
+    var login = {
+        template: '<h1>登录组件</h1>',
+        data() {
+            return {
+                msg: 'son msg'
+            }
+        },
+        methods: {
+            show() {
+                console.log('调用了子组件的方法');
+            }
+        }
+    };
+    var vm = new Vue({
+        el: '#app',
+        data: {},
+        methods: {
+            getElement() {
+                console.log(this.$refs.mylogin.show());
+            }
+        },
+        components: {
+            login
+        }
+    });
+</script>
+```
+
+# Vue的路由
+
+> 1. 后端路由: 通过URL地址来请求服务器上对应的资源。
+> 2. 前端路由: 通过URL中的hash(#号)来实现不同页面之间的切换。这种通过hash改变来切换页面的方式，称作前端路由。
+
+* 基本实例
+
+  ```html
+  <script src="https://cdn.bootcss.com/vue-router/3.0.1/vue-router.js"></script>
+  
+  <div id="app">
+      <a href="#/login">登录</a>
+      <a href="#/register">注册</a>
+  <!--    这是vue-router提供的元素，当做路由规则占位符-->
+      <router-view></router-view>
+  </div>
+  
+  <script>
+      //组件的模板对象
+      var login = {
+          template: '<h1>登录组件</h1>'
+      };
+      var register = {
+          template: '<h1>注册组件</h1>'
+      };
+      //创建一个路由对象,可以为VueRouter构造函数传递一个配置对象
+      var routerObj = new VueRouter({
+          //每个路由规则，都是一个对象。属性1是path,表示监听哪个路由链接地址、属性2是component，表示展示哪个组件
+          routes: [
+              {path: '/login', component: login},
+              {path: '/register', component: register},
+          ]
+      });
+      
+      var vm = new Vue({
+          el: '#app',
+          data: {
+          },
+          methods: {},
+          router: routerObj,//将路由规则对象注册到vm实例上
+      });
+  </script>
+  
+  ```
+
+* 使用<router-link>代替a标签
+
+  ```html
+  <router-link to="/login" tag="span">登录</router-link>
+  <router-link to="/register">注册</router-link>
+  <router-view></router-view>
+  ```
+
+  
+
+* 选中路由设置样式
+
+  > 在路由构造函数设置linkActiveClass的值，改变选中时的类名
+
+  ```html
+  <style>
+          .router-link-active, .myactive {
+              color: red;
+              font-weight: 800;
+              font-style: italic;
+              font-size: 80px;
+              text-decoration: underline;
+              background-color: green;
+          }
+      </style>
+      
+      var routerObj = new VueRouter({
+          //每个路由规则，都是一个对象。属性1是path,表示监听哪个路由链接地址、属性2是component，表示展示哪个组件
+          routes: [
+              {path: '/', redirect: '/login'},
+              {path: '/login', component: login},
+              {path: '/register', component: register},
+          ],
+          linkActiveClass: 'myactive',//激活时的类
+      });
+  ```
+
+  
 
