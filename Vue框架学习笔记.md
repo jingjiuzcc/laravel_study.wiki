@@ -1034,3 +1034,261 @@ methods: {
 
   
 
+* 为路由组件添加动画
+
+  ```html
+  <style>
+  v-enter, .v-leave-to {
+              opacity: 0;
+              transform: translateX(140px);
+          }
+          .v-enter-active, .v-leave-active {
+              transition: all 0.5s ease;
+          }
+   </style>
+   
+   <div id="app">
+      <router-link to="/login" tag="span">登录</router-link>
+      <router-link to="/register">注册</router-link>
+      
+      <transition mode="out-in">
+          <router-view></router-view>
+      </transition>
+  </div>
+  ```
+
+  
+
+* 路由传参-使用query方式
+
+  ```html
+  <div id="app">
+      <router-link to="/login?id=10&name=zhangsan">登录</router-link>
+      <router-view></router-view>
+  </div>
+  
+  var login = {
+          template: '<h1>登录 --- {{ $route.query.id}} --- {{ $route.query.name}}</h1>',
+          data(){
+            return {
+                msg: '123'
+            }
+          },
+          created() {
+              console.log(this.$route.query.id)
+          }
+      };
+  
+  var router = new VueRouter({
+         routes: [
+             {path: '/login', component: login},
+         ]
+      });
+  ```
+
+  
+
+* 路由传参-使用params方式
+
+  ```html
+  <div id="app">
+      <router-link to="/login/12/zhao">登录</router-link>
+      <router-link to="/register">注册</router-link>
+      <router-view></router-view>
+  </div>
+  
+  var login = {
+          template: '<h1>登录 --- {{ $route.params.id}} --- {{ $route.params.name}}</h1>',
+          data(){
+            return {
+                msg: '123'
+            }
+          },
+          created() {
+              console.log(this.$route)
+          }
+      };
+      
+      var router = new VueRouter({
+         routes: [
+             {path: '/login/:id/:name', component: login},
+         ]
+      });
+  ```
+
+  
+
+* 用children属性实现路由嵌套
+
+  ```
+  <template id="tmp1">
+      <div>
+          <h1>这是Account组件</h1>
+          <router-link to="/account/login">登录</router-link>
+          <router-link to="/account/register">注册</router-link>
+          <router-view></router-view>
+      </div>
+  </template>
+  
+  <script>
+      var account = {
+          template: '#tmp1'
+      };
+      var login = {
+          template: '<h3>登录 </h3>',
+      };
+      var register = {
+          template: '<h3>注册</h3>'
+      };
+  
+      var router = new VueRouter({
+          routes: [
+              {
+                  path: '/account',
+                  component: account,
+                  children: [
+                      {path: 'login', component: login},
+                      {path: 'register', component: register},
+                  ]
+              },
+          ]
+      });
+      var vm = new Vue({
+          el: '#app',
+          data: {},
+          methods: {},
+          router,
+      });
+  </script>
+  ```
+
+  
+
+* 实现路由经典布局
+
+  >  通过<router-view>的name属性来控制
+
+  ```html
+  <style>
+          .header {
+              background-color: orange;
+              height: 80px;
+          }
+          .container {
+              display: flex;
+              height: 400px;
+          }
+          h1 {
+              margin: 0;
+              padding: 0;
+              font-size: 16px;
+          }
+          .left {
+              background-color: lightgreen;
+              flex: 2;
+          }
+          .main {
+              background-color: lightpink;
+              flex: 8;
+          }
+      </style>
+      
+  <div id="app">
+      <router-view></router-view>
+      <div class="container">
+          <router-view name="left"></router-view>
+          <router-view name="main"></router-view>
+      </div>
+  </div>
+  
+  <script>
+      var header = {
+          template: '<h1 class="header">Header头部区域</h1>'
+      };
+      var leftBox = {
+          template: '<h1 class="left">Left侧边栏区域</h1>'
+      };
+      var mainBox = {
+          template: '<h1 class="main">main主体区域</h1>'
+      };
+      
+      var router = new VueRouter({
+          routes: [
+              { 
+              	path: '/', components: {
+                  	default: header,
+                      left: leftBox,
+                      main: mainBox,
+                  }
+                  },
+          ]
+      });
+      var vm = new Vue({
+          el: '#app',
+          data: {},
+          methods: {} ,
+          router
+      });
+  </script>
+  ```
+
+  
+
+# Vue监听事件
+
+* 使用watch监听数据的改变
+
+  ```html
+  <div id="app">
+      <input type="text" v-model="firstname"> +
+      <input type="text" v-model="lastname"> =
+      <input type="text" v-model="fullname">
+  </div>
+  
+  <script>
+      
+      var vm = new Vue({
+          el: '#app',
+          data: {
+              firstname: '',
+              lastname: '',
+              fullname: '',
+          },
+          methods: {
+          },
+          watch: {
+              firstname: function (newVal, oldVal) {
+                  // this.fullname = this.firstname + '-' + this.lastname;
+                  this.fullname = newVal + '-' + this.lastname;
+              },
+              lastname: function (newVal, oldVal) {
+                  // this.fullname = this.firstname + '-' + this.lastname;
+                  this.fullname = this.firstname + '-' + newVal;
+              },
+          }
+      });
+  </script>
+  ```
+
+  
+
+* 使用computed计算属性监听数据(会缓存，当做属性来使用)
+
+  > 只要计算属性在这个function的内部，只要其中的任何data中的数据发生了变化，就会重新计算这个值。
+
+  ```html
+  <div id="app">
+      <input type="text" v-model="firstname"> +
+      <input type="text" v-model="middlename"> +
+      <input type="text" v-model="lastname"> =
+      <input type="text" v-model="fullname">
+  </div>
+  
+  computed: {
+              'fullname': function () {
+                  console.log('ok');
+                  return this.firstname + '-' + this.middlename+'-' + this.lastname;
+              }
+          }
+  ```
+
