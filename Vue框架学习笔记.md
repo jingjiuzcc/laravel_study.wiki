@@ -955,6 +955,54 @@ methods: {
 > 1. 后端路由: 通过URL地址来请求服务器上对应的资源。
 > 2. 前端路由: 通过URL中的hash(#号)来实现不同页面之间的切换。这种通过hash改变来切换页面的方式，称作前端路由。
 
+* Laravel项目中导入vue-router
+
+  ```js
+  //在项目根目录安装vue-router
+  yarn add vue-router
+  
+  //在resources/js/app.js中导入vue-router
+  require('./bootstrap');
+  window.Vue = require('vue');
+  
+  import VueRouter from 'vue-router'//新加
+  Vue.use(VueRouter);//新加
+  
+  var router = new VueRouter({
+      //每个路由规则，都是一个对象。属性1是path,表示监听哪个路由链接地址、属性2是component，表示展示哪个组件
+      routes: [
+          {path: '/', component: require('./components/FirstPage').default},
+          {path: '/coreadvantages', component: require('./components/CoreAdvantages').default},
+      ],
+      linkActiveClass: 'jingjiu-home-active' //选中时增加的类名
+  });
+  
+  const app = new Vue({
+      el: '#app',
+      data: {
+      },
+      methods: {},
+      router, //相当于router: router
+  });
+  
+  ```
+
+* 在laravel中引入elementui
+
+  ```js
+  //安装
+  yarn add element-ui -S
+  
+  //在resources/js/app.js文件中加入:
+  import ElementUI from 'element-ui';
+  import 'element-ui/lib/theme-chalk/index.css';
+  Vue.use(ElementUI);
+  
+  //然后在组件模板中就可以使用了
+  ```
+
+  
+
 * 基本实例
 
   ```html
